@@ -1,5 +1,6 @@
 import { Button, Card, Chip, Separator } from "@heroui/react";
 import Image from "next/image";
+import Link from "next/link";
 import { BiDownload } from "react-icons/bi";
 import { FaDownload, FaHeart } from "react-icons/fa";
 
@@ -41,9 +42,11 @@ export default function PhotoCard({ photo }) {
           <p>{photo.downloads}</p>
         </div>
       </div>
-      <Button variant="outline" className={"w-full"}>
-        View
-      </Button>
+      <Link href={`/all-photos/${photo.id}`}>
+        <Button variant="outline" className={"w-full"}>
+          View
+        </Button>
+      </Link>
     </Card>
   );
 }
