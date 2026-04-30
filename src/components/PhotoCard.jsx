@@ -1,0 +1,49 @@
+import { Button, Card, Chip, Separator } from "@heroui/react";
+import Image from "next/image";
+import { BiDownload } from "react-icons/bi";
+import { FaDownload, FaHeart } from "react-icons/fa";
+
+export default function PhotoCard({ photo }) {
+  console.log(photo);
+  return (
+    <Card>
+      <div className="relative w-full aspect-square">
+        <Image
+          src={photo.imageUrl}
+          alt={photo.title}
+          fill
+          sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover"
+        />
+        <Chip size="sm" className="absolute right-2 top-2">
+          {photo.category}
+        </Chip>
+      </div>
+
+      <div className="font-medium">
+        <h2>{photo.title}</h2>
+      </div>
+
+      <div className="flex gap-3">
+        <div className="flex items-center gap-2">
+          <p>
+            <FaHeart />
+          </p>
+          <p>{photo.likes}</p>
+        </div>
+
+        <Separator orientation="vertical" />
+
+        <div className="flex items-center gap-2">
+          <p>
+            <BiDownload />
+          </p>
+          <p>{photo.downloads}</p>
+        </div>
+      </div>
+      <Button variant="outline" className={"w-full"}>
+        View
+      </Button>
+    </Card>
+  );
+}
